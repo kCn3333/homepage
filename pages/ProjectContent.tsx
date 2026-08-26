@@ -233,7 +233,7 @@ export const HomeServerV2Project: React.FC = () => {
         For system storage I chose a <span className="text-white font-medium">2 TB Kingston KC3000 NVMe</span> — a fast TLC drive with dedicated DRAM cache, good endurance and a very reasonable price. VMs, containers and databases can therefore stay on fast NVMe storage. Bulk data goes to a <span className="text-white font-medium">4 TB Seagate IronWolf</span>, a reliable NAS-oriented drive that offers good value while remaining quiet thanks to its 5400 RPM-class design. Together with the be quiet! Pure Rock cooler, the whole server is practically inaudible and draws only around 25 W at idle.
       </p>
 
-      <div className="my-10 overflow-hidden rounded-xl border border-white/10 bg-[#1a1a1a]/40 backdrop-blur-md">
+      <div className="mx-auto my-10 max-w-2xl overflow-hidden rounded-xl border border-white/10 bg-[#1a1a1a]/40 backdrop-blur-md">
         <div className="overflow-x-auto">
           <table className="w-full text-left">
             <thead className="border-b border-white/10 bg-white/5 text-xs uppercase tracking-wider text-terminal-green">
