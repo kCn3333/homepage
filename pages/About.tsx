@@ -76,7 +76,7 @@ const About: React.FC = () => {
                 
                 <ul className="space-y-4">
                     <li>
-                        <a href="mailto:cnk333@email.cz" className="flex items-center gap-4 text-terminal-dim hover:text-white transition-colors group">
+                        <a href="mailto:kcn@kcn333.com" className="flex items-center gap-4 text-terminal-dim hover:text-white transition-colors group">
                             <div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-terminal-green group-hover:text-black transition-colors">
                                 <i className="fas fa-envelope"></i>
                             </div>
