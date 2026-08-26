@@ -6,6 +6,7 @@ import About from './pages/About';
 import Projects from './pages/Projects';
 import { 
   KubernetesProject, 
+  HomeServerV2Project,
   HomeServerProject, 
   LinuxProject, 
   MiningRigProject, 
@@ -34,6 +35,7 @@ const App: React.FC = () => {
           
           {/* Project Details Routes */}
           <Route path="/projects/cluster" element={<KubernetesProject />} />
+          <Route path="/projects/home-server-v2" element={<HomeServerV2Project />} />
           <Route path="/projects/home-server" element={<HomeServerProject />} />
           <Route path="/projects/linux" element={<LinuxProject />} />
           <Route path="/projects/mining-rig" element={<MiningRigProject />} />

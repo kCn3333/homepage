@@ -109,6 +109,15 @@ const Projects: React.FC = () => {
 
             <ProjectRow
                 icon="fas fa-server"
+                title="Home Server v2"
+                description="A quiet and energy-efficient Proxmox server built from standard PC components with room for future AI workloads."
+                to="/projects/home-server-v2"
+                tags={['Proxmox', 'Hardware', 'AI Ready']}
+                color="text-terminal-green"
+            />
+
+            <ProjectRow
+                icon="fas fa-server"
                 title="Home Server"
                 description="Custom home server build based on a low-power thin client with storage modifications."
                 to="/projects/home-server"

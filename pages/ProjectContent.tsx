@@ -211,6 +211,56 @@ export const KubernetesProject: React.FC = () => {
   );
 };
 
+// --- Home Server v2 ---
+export const HomeServerV2Project: React.FC = () => {
+  const components = [
+    ['Motherboard', 'Gigabyte Z370 HD3, LGA 1151'],
+    ['CPU', 'Intel Core i5-8400, 6 cores at 2.8 GHz'],
+    ['Memory', '32 GB Kingston DDR4-2666'],
+    ['CPU cooler', 'be quiet! Pure Rock'],
+    ['Power supply', 'be quiet! Pure Power 13 850 W'],
+    ['System storage', 'Kingston KC3000 2 TB NVMe'],
+    ['Data storage', 'Seagate IronWolf 4 TB SATA'],
+  ];
+
+  return (
+    <ProjectLayout title="Home Server v2" category="Hardware / Infrastructure">
+      <p>
+        My old Dell Wyse 5070 worked great as a small and efficient server, but its limited upgrade options eventually became a problem. I wanted something more flexible while keeping a good price-to-performance ratio. So I decided to build a dedicated server based on standard PC components, while keeping quiet operation and energy efficiency as key priorities. I chose the 6-core <span className="text-white font-medium">Intel i5-8400</span> mainly for its core count and integrated Intel Quick Sync support for hardware video transcoding. The <span className="text-white font-medium">Gigabyte Z370 HD3</span> provides a solid base for future upgrades with multiple PCIe slots, six SATA ports and four RAM slots.
+      </p>
+
+      <p>
+        For system storage I chose a <span className="text-white font-medium">2 TB Kingston KC3000 NVMe</span> — a fast TLC drive with dedicated DRAM cache, good endurance and a very reasonable price. VMs, containers and databases can therefore stay on fast NVMe storage. Bulk data goes to a <span className="text-white font-medium">4 TB Seagate IronWolf</span>, a reliable NAS-oriented drive that offers good value while remaining quiet thanks to its 5400 RPM-class design. Together with the be quiet! Pure Rock cooler, the whole server is practically inaudible and draws only around 25 W at idle.
+      </p>
+
+      <div className="my-10 overflow-hidden rounded-xl border border-white/10 bg-[#1a1a1a]/40 backdrop-blur-md">
+        <div className="overflow-x-auto">
+          <table className="w-full text-left">
+            <thead className="border-b border-white/10 bg-white/5 text-xs uppercase tracking-wider text-terminal-green">
+              <tr>
+                <th className="px-6 py-4 font-semibold">Component</th>
+                <th className="px-6 py-4 font-semibold">Specification</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-white/5">
+              {components.map(([component, specification]) => (
+                <tr key={component} className="transition-colors hover:bg-white/[0.03]">
+                  <th className="whitespace-nowrap px-6 py-4 font-medium text-white">{component}</th>
+                  <td className="px-6 py-4 text-terminal-text/80">{specification}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <p>
+        The server currently runs <span className="font-semibold text-white">Proxmox VE</span>, hosting Ubuntu Server and a few other VMs and LXC containers. The oversized 850 W power supply leaves plenty of headroom for future upgrades — most importantly, I plan to add two RTX 3060 12 GB GPUs and use the server as a platform for experimenting with locally hosted AI and LLM models. For now, it gives me a much more flexible foundation and represents the next step in the evolution of my homelab.
+      </p>
+    </ProjectLayout>
+  );
+};
+
 // --- Home Server ---
 export const HomeServerProject: React.FC = () => {
   return (
