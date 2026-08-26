@@ -1,7 +1,6 @@
 
-import React, { useState, useEffect, useContext } from 'react';
+import React, { useState, useEffect, useContext, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import './Background.css';
 
 // --- Context for Terminal Animation Coordination ---
 export const TerminalContext = React.createContext<{
@@ -11,6 +10,68 @@ export const TerminalContext = React.createContext<{
   isTerminalComplete: false,
   setTerminalComplete: () => {},
 });
+
+const LIGHT_VERTICES = [
+  'translate3d(-3vw, -14vh, 0)',
+  'translate3d(12vw, 12vh, 0)',
+  'translate3d(-3vw, 38vh, 0)',
+  'translate3d(-18vw, 12vh, 0)',
+];
+
+const FloatingLight: React.FC<{ className: string; duration: number }> = ({ className, duration }) => {
+  const lightRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const light = lightRef.current;
+    if (!light) return;
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      light.style.transform = LIGHT_VERTICES[0];
+      return;
+    }
+
+    let currentVertex = Math.floor(Math.random() * LIGHT_VERTICES.length);
+    let activeAnimation: Animation | null = null;
+    let stopped = false;
+
+    light.style.transform = LIGHT_VERTICES[currentVertex];
+
+    const moveToRandomVertex = () => {
+      let nextVertex = currentVertex;
+      while (nextVertex === currentVertex) {
+        nextVertex = Math.floor(Math.random() * LIGHT_VERTICES.length);
+      }
+
+      activeAnimation = light.animate(
+        [
+          { transform: LIGHT_VERTICES[currentVertex] },
+          { transform: LIGHT_VERTICES[nextVertex] },
+        ],
+        {
+          duration,
+          easing: 'ease-in-out',
+          fill: 'forwards',
+        },
+      );
+
+      currentVertex = nextVertex;
+      activeAnimation.onfinish = () => {
+        light.style.transform = LIGHT_VERTICES[currentVertex];
+        activeAnimation?.cancel();
+        if (!stopped) moveToRandomVertex();
+      };
+    };
+
+    moveToRandomVertex();
+
+    return () => {
+      stopped = true;
+      activeAnimation?.cancel();
+    };
+  }, [duration]);
+
+  return <div ref={lightRef} className={className}></div>;
+};
 
 // --- Background Component ---
 const Background: React.FC = () => {
@@ -23,11 +84,17 @@ const Background: React.FC = () => {
       <div className={`absolute inset-0 z-0 transition-colors duration-700 ${isHome ? 'bg-[#050505]' : 'bg-[#0e0e0e]'}`}></div>
       
  
-      {/* Main Green Light - Soft Radial Gradient - Triangular path */}
-      <div className="absolute w-[80vw] h-[80vw] md:w-[1000px] md:h-[1000px] bg-[radial-gradient(circle,rgba(76,175,80,0.23)_0%,rgba(0,0,0,0)_70%)] blur-2xl animate-float-triangle will-change-transform"></div>
+      {/* Main Green Light - Soft Radial Gradient - Random movement between four vertices */}
+      <FloatingLight
+        duration={4000}
+        className="absolute w-[80vw] h-[80vw] md:w-[1000px] md:h-[1000px] bg-[radial-gradient(circle,rgba(76,175,80,0.23)_0%,rgba(0,0,0,0)_70%)] blur-2xl will-change-transform"
+      />
       
-      {/* Secondary Cool Light - Same path in reverse with an offset */}
-      <div className="absolute w-[90vw] h-[90vw] md:w-[1200px] md:h-[1200px] bg-[radial-gradient(circle,rgba(30,41,59,0.18)_0%,rgba(0,0,0,0)_70%)] blur-2xl animate-float-triangle-reverse will-change-transform" style={{ animationDelay: '-5s' }}></div>
+      {/* Secondary Cool Light - Independent random movement */}
+      <FloatingLight
+        duration={5600}
+        className="absolute w-[90vw] h-[90vw] md:w-[1200px] md:h-[1200px] bg-[radial-gradient(circle,rgba(30,41,59,0.18)_0%,rgba(0,0,0,0)_70%)] blur-2xl will-change-transform"
+      />
     </div>
   );
 };
