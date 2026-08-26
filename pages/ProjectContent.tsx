@@ -1,5 +1,6 @@
 
 import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 
 // Helper to resolve image paths correctly on GitHub Pages
@@ -18,7 +19,7 @@ interface LightboxProps {
 }
 
 const Lightbox: React.FC<LightboxProps> = ({ src, alt, onClose }) => {
-  return (
+  return createPortal(
     <div 
       className="fixed inset-0 z-[100] bg-black/95 flex items-center justify-center backdrop-blur-sm animate-[fade-in_0.2s_ease-out]"
       onClick={onClose}
@@ -45,7 +46,8 @@ const Lightbox: React.FC<LightboxProps> = ({ src, alt, onClose }) => {
           draggable={false}
         />
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };
 
