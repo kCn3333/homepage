@@ -18,12 +18,23 @@ const LIGHT_VERTICES = [
   'translate3d(-18vw, 12vh, 0)',
 ];
 
-const FloatingLight: React.FC<{ className: string; duration: number }> = ({ className, duration }) => {
+const STATIC_LIGHT_POSITION = 'translate3d(8vw, 0, 0)';
+
+const FloatingLight: React.FC<{ className: string; duration: number; isAnimated: boolean }> = ({
+  className,
+  duration,
+  isAnimated,
+}) => {
   const lightRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const light = lightRef.current;
     if (!light) return;
+
+    if (!isAnimated) {
+      light.style.transform = STATIC_LIGHT_POSITION;
+      return;
+    }
 
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       light.style.transform = LIGHT_VERTICES[0];
@@ -68,7 +79,7 @@ const FloatingLight: React.FC<{ className: string; duration: number }> = ({ clas
       stopped = true;
       activeAnimation?.cancel();
     };
-  }, [duration]);
+  }, [duration, isAnimated]);
 
   return <div ref={lightRef} className={className}></div>;
 };
@@ -87,12 +98,14 @@ const Background: React.FC = () => {
       {/* Main Green Light - Soft Radial Gradient - Random movement between four vertices */}
       <FloatingLight
         duration={4000}
+        isAnimated={isHome}
         className="absolute w-[80vw] h-[80vw] md:w-[1000px] md:h-[1000px] bg-[radial-gradient(circle,rgba(76,175,80,0.23)_0%,rgba(0,0,0,0)_70%)] blur-2xl will-change-transform"
       />
       
       {/* Secondary Cool Light - Independent random movement */}
       <FloatingLight
         duration={5600}
+        isAnimated={isHome}
         className="absolute w-[90vw] h-[90vw] md:w-[1200px] md:h-[1200px] bg-[radial-gradient(circle,rgba(30,41,59,0.18)_0%,rgba(0,0,0,0)_70%)] blur-2xl will-change-transform"
       />
     </div>
