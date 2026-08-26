@@ -190,9 +190,6 @@ const Home: React.FC = () => {
       {/* Animated Terminal Section */}
       <div className="w-full max-w-4xl ml-auto mb-12">
           <TypewriterTerminal />
-          <div className="border-l-2 border-terminal-green pl-6 py-2 mt-6 italic text-terminal-dim">
-            It's black because we're all fans of dark mode.
-          </div>
       </div>
 
     </div>

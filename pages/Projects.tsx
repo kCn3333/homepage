@@ -79,9 +79,7 @@ const Projects: React.FC = () => {
   return (
     <div>
       <div className="mb-12">
-        <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
-            Projects<span className="animate-pulse text-terminal-green">_</span>
-        </h2>
+        <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">Projects</h2>
         <p className="text-terminal-dim max-w-2xl text-base">
           A collection of my work in self-hosting, hardware, and software development.
         </p>
