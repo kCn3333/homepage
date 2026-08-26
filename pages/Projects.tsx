@@ -91,8 +91,6 @@ const Projects: React.FC = () => {
         
         {/* Active Projects Section */}
         <section>
-            <div className="text-xs font-mono uppercase tracking-widest text-terminal-dim mb-6 pl-1 border-l-2 border-terminal-green">Active Systems</div>
-            
             <ProjectRow
                 icon="fas fa-network-wired"
                 title="Homelab"

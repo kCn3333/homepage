@@ -12,8 +12,7 @@ const About: React.FC = () => {
       
       {/* Header */}
       <div className="mb-12 border-b border-white/10 pb-8">
-        <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">About Me</h2>
-        <p className="text-terminal-green font-mono">kCn / Computer Enthusiast</p>
+        <h2 className="text-4xl md:text-5xl font-bold text-white">About Me</h2>
       </div>
 
       <div className="grid md:grid-cols-[2fr_1fr] gap-12">
