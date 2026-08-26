@@ -1,6 +1,7 @@
 
 import React, { useState, useEffect, useContext } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import './Background.css';
 
 // --- Context for Terminal Animation Coordination ---
 export const TerminalContext = React.createContext<{
@@ -22,11 +23,11 @@ const Background: React.FC = () => {
       <div className={`absolute inset-0 z-0 transition-colors duration-700 ${isHome ? 'bg-[#050505]' : 'bg-[#0e0e0e]'}`}></div>
       
  
-      {/* Main Green Light - Soft Radial Gradient - Shifted 100px right */}
-      <div className="absolute w-[80vw] h-[80vw] md:w-[1000px] md:h-[1000px] bg-[radial-gradient(circle,rgba(76,175,80,0.23)_0%,rgba(0,0,0,0)_70%)] blur-2xl animate-[wander_10s_ease-in-out_infinite_alternate] will-change-transform translate-x-[100px]"></div>
+      {/* Main Green Light - Soft Radial Gradient - Triangular path */}
+      <div className="absolute w-[80vw] h-[80vw] md:w-[1000px] md:h-[1000px] bg-[radial-gradient(circle,rgba(76,175,80,0.23)_0%,rgba(0,0,0,0)_70%)] blur-2xl animate-float-triangle will-change-transform"></div>
       
-      {/* Secondary Cool Light - Soft Radial Gradient - Offset animation - Shifted 100px right */}
-      <div className="absolute w-[90vw] h-[90vw] md:w-[1200px] md:h-[1200px] bg-[radial-gradient(circle,rgba(30,41,59,0.18)_0%,rgba(0,0,0,0)_70%)] blur-2xl animate-[wander_14s_ease-in-out_infinite_alternate-reverse] will-change-transform translate-x-[100px]" style={{ animationDelay: '-5s' }}></div>
+      {/* Secondary Cool Light - Same path in reverse with an offset */}
+      <div className="absolute w-[90vw] h-[90vw] md:w-[1200px] md:h-[1200px] bg-[radial-gradient(circle,rgba(30,41,59,0.18)_0%,rgba(0,0,0,0)_70%)] blur-2xl animate-float-triangle-reverse will-change-transform" style={{ animationDelay: '-5s' }}></div>
     </div>
   );
 };
