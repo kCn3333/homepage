@@ -28,21 +28,28 @@
 
 .site-logo__prompt {
   justify-self: start;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.2em;
   color: #888;
   font-size: 0.9rem;
-  transition: opacity 300ms ease, transform 500ms ease;
+  transition: opacity 150ms ease;
 }
 
 .site-logo__prompt > i {
-  animation: logo-prompt-pulse 3.2s ease-in-out infinite;
+  font-size: 0.75em;
+}
+
+.site-logo__cursor {
+  animation: logo-cursor-blink 1.4s ease-in-out infinite;
 }
 
 .site-logo__wordmark {
   font-size: 1.25rem;
   line-height: 1.6;
   opacity: 0;
-  transform: translateY(0.15em) scale(0.78);
-  transform-origin: left center;
+  letter-spacing: normal;
+  clip-path: inset(0 100% 0 0);
   color: transparent;
   background-image: radial-gradient(ellipse at center,
     #a5e8a6 0%, #4caf50 18%, #8dbb90 33%, #d1d5db 52%);
@@ -50,7 +57,6 @@
   background-position: 100% 50%;
   -webkit-background-clip: text;
   background-clip: text;
-  transition: opacity 500ms ease, transform 650ms ease;
 }
 
 .site-logo::before {
@@ -64,9 +70,14 @@
   transition: opacity 450ms ease;
 }
 
-@keyframes logo-prompt-pulse {
-  0%, 100% { opacity: 0.85; }
-  50% { opacity: 0.4; }
+@keyframes logo-cursor-blink {
+  0%, 100% { opacity: 0.9; }
+  50% { opacity: 0.15; }
+}
+
+@keyframes logo-type {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
 }
 
 /* Like the background light, the highlight drifts slowly back and forth. */
@@ -83,23 +94,22 @@
 @media (hover: hover) {
   .site-logo:hover .site-logo__prompt {
     opacity: 0;
-    transform: translateY(-0.15em);
   }
 
-  .site-logo:hover .site-logo__prompt > i {
+  .site-logo:hover .site-logo__cursor {
     animation-play-state: paused;
   }
 
   .site-logo:hover .site-logo__wordmark {
     opacity: 1;
-    transform: translateY(0) scale(1);
-    animation: logo-letter-light 5.7s ease-in-out 650ms infinite alternate;
+    animation: logo-type 1.5s steps(5, end) 120ms both,
+      logo-letter-light 5.7s ease-in-out 1720ms infinite alternate;
   }
 
   .site-logo:hover::before {
     opacity: 1;
-    transition-delay: 650ms;
-    animation: logo-halo-drift 5.7s ease-in-out 650ms infinite alternate;
+    transition-delay: 1720ms;
+    animation: logo-halo-drift 5.7s ease-in-out 1720ms infinite alternate;
   }
 }
 
@@ -107,7 +117,7 @@
   .site-logo::before,
   .site-logo:hover::before,
   .site-logo .site-logo__prompt,
-  .site-logo .site-logo__prompt > i,
+  .site-logo .site-logo__cursor,
   .site-logo .site-logo__wordmark,
   .site-logo:hover .site-logo__wordmark {
     animation: none;
@@ -116,5 +126,6 @@
 
   .site-logo .site-logo__wordmark {
     background-position: 50% 50%;
+    clip-path: inset(0);
   }
 }
