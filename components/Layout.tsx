@@ -115,17 +115,11 @@ const Background: React.FC = () => {
 // --- Logo Component ---
 const AnimatedLogo: React.FC = () => {
   return (
-    <span className="site-logo font-mono font-bold text-lg tracking-tight" role="img" aria-label="kCn">
-      <span className="site-logo__visual" aria-hidden="true">
-        <span className="site-logo__bracket">[</span>
-        <span className="site-logo__content">
-          <span className="site-logo__dots">...</span>
-          <span className="site-logo__name">
-            <span>k</span><span>C</span><span>n</span>
-          </span>
-        </span>
-        <span className="site-logo__bracket">]</span>
+    <span className="site-logo font-mono font-bold tracking-tight" role="img" aria-label="kCn">
+      <span className="site-logo__prompt" aria-hidden="true">
+        <i className="fas fa-terminal"></i>
       </span>
+      <span className="site-logo__wordmark" aria-hidden="true">[kCn]</span>
     </span>
   );
 };

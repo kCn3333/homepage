@@ -8,127 +8,113 @@
   @apply bg-[#0c0c0c]/60 backdrop-blur-md border border-white/5;
 }
 
-/* Keep the hover area stable while the resting wordmark is smaller. */
+/* Reserve the expanded logo's space so the navbar stays still. */
 .site-logo {
-  display: inline-flex;
+  position: relative;
+  display: inline-grid;
   align-items: center;
+  width: 5ch;
+  font-size: 1.25rem;
+  min-height: 2rem;
   cursor: default;
   user-select: none;
-}
-
-.site-logo__visual {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
   isolation: isolate;
-  transform: scale(0.75);
-  transform-origin: left center;
-  transition: transform 550ms ease;
 }
 
-.site-logo__visual::before {
-  content: '';
-  position: absolute;
-  inset: -0.6rem -0.8rem;
-  z-index: -1;
-  border-radius: 50%;
-  background: radial-gradient(ellipse, rgb(76 175 80 / 14%), transparent 72%);
-  opacity: 0;
-  clip-path: inset(0 100% 0 0);
-  transition: opacity 350ms ease, clip-path 350ms ease;
-}
-
-.site-logo__bracket {
-  color: #888;
-  transition: color 350ms ease, text-shadow 350ms ease;
-}
-
-.site-logo__content {
-  display: inline-grid;
-  width: 3ch;
-  margin-inline: 0.5rem;
-  text-align: center;
-}
-
-.site-logo__dots,
-.site-logo__name {
+.site-logo__prompt,
+.site-logo__wordmark {
   grid-area: 1 / 1;
 }
 
-.site-logo__dots {
+.site-logo__prompt {
+  justify-self: start;
   color: #888;
-  transition: opacity 280ms ease, transform 400ms ease;
+  font-size: 0.9rem;
+  transition: opacity 300ms ease, transform 500ms ease;
 }
 
-.site-logo__name {
-  display: flex;
-  color: #e5e5e5;
+.site-logo__prompt > i {
+  animation: logo-prompt-pulse 3.2s ease-in-out infinite;
 }
 
-.site-logo__name > span {
-  display: inline-block;
-  flex: 1;
+.site-logo__wordmark {
+  font-size: 1.25rem;
+  line-height: 1.6;
   opacity: 0;
-  transform: translateY(0.3em);
-  transition: opacity 360ms ease, transform 420ms ease,
-    color 350ms ease, text-shadow 350ms ease;
+  transform: translateY(0.15em) scale(0.78);
+  transform-origin: left center;
+  color: transparent;
+  background-image: radial-gradient(ellipse at center,
+    #a5e8a6 0%, #4caf50 18%, #8dbb90 33%, #d1d5db 52%);
+  background-size: 300% 100%;
+  background-position: 100% 50%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  transition: opacity 500ms ease, transform 650ms ease;
+}
+
+.site-logo::before {
+  content: '';
+  position: absolute;
+  inset: -0.5rem -0.75rem;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgb(76 175 80 / 13%), transparent 70%);
+  opacity: 0;
+  transition: opacity 450ms ease;
+}
+
+@keyframes logo-prompt-pulse {
+  0%, 100% { opacity: 0.85; }
+  50% { opacity: 0.4; }
+}
+
+/* Like the background light, the highlight drifts slowly back and forth. */
+@keyframes logo-letter-light {
+  from { background-position: 100% 50%; }
+  to { background-position: 0% 50%; }
+}
+
+@keyframes logo-halo-drift {
+  from { transform: translateX(-25%); }
+  to { transform: translateX(25%); }
 }
 
 @media (hover: hover) {
-  .site-logo:hover .site-logo__visual {
-    transform: scale(1);
-  }
-
-  /* Start the light sweep after the last letter has settled (680ms). */
-  .site-logo:hover .site-logo__visual::before {
-    opacity: 1;
-    clip-path: inset(0);
-    transition: opacity 650ms ease 760ms, clip-path 900ms ease 760ms;
-  }
-
-  .site-logo:hover .site-logo__bracket {
-    color: #4caf50;
-    text-shadow: 0 0 10px rgb(76 175 80 / 35%);
-    transition-delay: 760ms;
-  }
-
-  .site-logo:hover .site-logo__bracket:last-child {
-    transition-delay: 1240ms;
-  }
-
-  .site-logo:hover .site-logo__dots {
+  .site-logo:hover .site-logo__prompt {
     opacity: 0;
-    transform: translateY(-0.2em);
+    transform: translateY(-0.15em);
   }
 
-  .site-logo:hover .site-logo__name > span {
+  .site-logo:hover .site-logo__prompt > i {
+    animation-play-state: paused;
+  }
+
+  .site-logo:hover .site-logo__wordmark {
     opacity: 1;
-    transform: translateY(0);
-    color: #4caf50;
-    text-shadow: 0 0 12px rgb(76 175 80 / 30%);
-    transition-delay: 100ms, 100ms, 880ms, 880ms;
+    transform: translateY(0) scale(1);
+    animation: logo-letter-light 5.7s ease-in-out 650ms infinite alternate;
   }
 
-  .site-logo:hover .site-logo__name > span:nth-child(2) {
-    transition-delay: 180ms, 180ms, 1000ms, 1000ms;
-  }
-
-  .site-logo:hover .site-logo__name > span:nth-child(3) {
-    transition-delay: 260ms, 260ms, 1120ms, 1120ms;
+  .site-logo:hover::before {
+    opacity: 1;
+    transition-delay: 650ms;
+    animation: logo-halo-drift 5.7s ease-in-out 650ms infinite alternate;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .site-logo .site-logo__visual,
-  .site-logo .site-logo__visual::before,
-  .site-logo:hover .site-logo__visual::before,
-  .site-logo .site-logo__bracket,
-  .site-logo .site-logo__dots,
-  .site-logo .site-logo__name > span {
+  .site-logo::before,
+  .site-logo:hover::before,
+  .site-logo .site-logo__prompt,
+  .site-logo .site-logo__prompt > i,
+  .site-logo .site-logo__wordmark,
+  .site-logo:hover .site-logo__wordmark {
+    animation: none;
     transition: none;
   }
 
-  .site-logo .site-logo__name > span {
-    transform: none;
+  .site-logo .site-logo__wordmark {
+    background-position: 50% 50%;
   }
 }
