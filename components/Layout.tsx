@@ -116,14 +116,16 @@ const Background: React.FC = () => {
 const AnimatedLogo: React.FC = () => {
   return (
     <span className="site-logo font-mono font-bold text-lg tracking-tight" role="img" aria-label="kCn">
-      <span className="site-logo__bracket" aria-hidden="true">[</span>
-      <span className="site-logo__content" aria-hidden="true">
-        <span className="site-logo__dots">...</span>
-        <span className="site-logo__name">
-          <span>k</span><span>C</span><span>n</span>
+      <span className="site-logo__visual" aria-hidden="true">
+        <span className="site-logo__bracket">[</span>
+        <span className="site-logo__content">
+          <span className="site-logo__dots">...</span>
+          <span className="site-logo__name">
+            <span>k</span><span>C</span><span>n</span>
+          </span>
         </span>
+        <span className="site-logo__bracket">]</span>
       </span>
-      <span className="site-logo__bracket" aria-hidden="true">]</span>
     </span>
   );
 };

@@ -8,17 +8,25 @@
   @apply bg-[#0c0c0c]/60 backdrop-blur-md border border-white/5;
 }
 
-/* Navbar wordmark: reserve the same space in both states. */
+/* Keep the hover area stable while the resting wordmark is smaller. */
 .site-logo {
-  position: relative;
   display: inline-flex;
   align-items: center;
   cursor: default;
   user-select: none;
-  isolation: isolate;
 }
 
-.site-logo::before {
+.site-logo__visual {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  isolation: isolate;
+  transform: scale(0.75);
+  transform-origin: left center;
+  transition: transform 550ms ease;
+}
+
+.site-logo__visual::before {
   content: '';
   position: absolute;
   inset: -0.6rem -0.8rem;
@@ -26,12 +34,13 @@
   border-radius: 50%;
   background: radial-gradient(ellipse, rgb(76 175 80 / 14%), transparent 72%);
   opacity: 0;
-  transition: opacity 350ms ease;
+  clip-path: inset(0 100% 0 0);
+  transition: opacity 350ms ease, clip-path 350ms ease;
 }
 
 .site-logo__bracket {
   color: #888;
-  transition: color 300ms ease, text-shadow 300ms ease;
+  transition: color 350ms ease, text-shadow 350ms ease;
 }
 
 .site-logo__content {
@@ -48,13 +57,12 @@
 
 .site-logo__dots {
   color: #888;
-  transition: opacity 180ms ease, transform 250ms ease;
+  transition: opacity 280ms ease, transform 400ms ease;
 }
 
 .site-logo__name {
   display: flex;
   color: #e5e5e5;
-  transition: text-shadow 350ms ease;
 }
 
 .site-logo__name > span {
@@ -62,17 +70,30 @@
   flex: 1;
   opacity: 0;
   transform: translateY(0.3em);
-  transition: opacity 220ms ease, transform 300ms ease;
+  transition: opacity 360ms ease, transform 420ms ease,
+    color 350ms ease, text-shadow 350ms ease;
 }
 
 @media (hover: hover) {
-  .site-logo:hover::before {
+  .site-logo:hover .site-logo__visual {
+    transform: scale(1);
+  }
+
+  /* Start the light sweep after the last letter has settled (680ms). */
+  .site-logo:hover .site-logo__visual::before {
     opacity: 1;
+    clip-path: inset(0);
+    transition: opacity 650ms ease 760ms, clip-path 900ms ease 760ms;
   }
 
   .site-logo:hover .site-logo__bracket {
     color: #4caf50;
     text-shadow: 0 0 10px rgb(76 175 80 / 35%);
+    transition-delay: 760ms;
+  }
+
+  .site-logo:hover .site-logo__bracket:last-child {
+    transition-delay: 1240ms;
   }
 
   .site-logo:hover .site-logo__dots {
@@ -80,32 +101,34 @@
     transform: translateY(-0.2em);
   }
 
-  .site-logo:hover .site-logo__name {
-    text-shadow: 0 0 12px rgb(76 175 80 / 30%);
-  }
-
   .site-logo:hover .site-logo__name > span {
     opacity: 1;
     transform: translateY(0);
-    transition-delay: 60ms;
+    color: #4caf50;
+    text-shadow: 0 0 12px rgb(76 175 80 / 30%);
+    transition-delay: 100ms, 100ms, 880ms, 880ms;
   }
 
   .site-logo:hover .site-logo__name > span:nth-child(2) {
-    transition-delay: 110ms;
+    transition-delay: 180ms, 180ms, 1000ms, 1000ms;
   }
 
   .site-logo:hover .site-logo__name > span:nth-child(3) {
-    transition-delay: 160ms;
+    transition-delay: 260ms, 260ms, 1120ms, 1120ms;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .site-logo::before,
+  .site-logo .site-logo__visual,
+  .site-logo .site-logo__visual::before,
+  .site-logo:hover .site-logo__visual::before,
   .site-logo .site-logo__bracket,
   .site-logo .site-logo__dots,
-  .site-logo .site-logo__name,
   .site-logo .site-logo__name > span {
     transition: none;
+  }
+
+  .site-logo .site-logo__name > span {
     transform: none;
   }
 }
