@@ -114,22 +114,17 @@ const Background: React.FC = () => {
 
 // --- Logo Component ---
 const AnimatedLogo: React.FC = () => {
-  const [hovered, setHovered] = useState(false);
-  
   return (
-    <Link 
-      to="/" 
-      className="relative font-mono font-bold text-lg tracking-tight group"
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-    >
-      <span className="text-terminal-dim transition-colors group-hover:text-white">[</span>
-      <span className="mx-2 text-white relative">
-        <span className={`absolute inset-0 text-terminal-green opacity-0 ${hovered ? 'animate-glitch opacity-100' : ''}`} aria-hidden="true">kCn</span>
-        <span className="relative">kCn</span>
+    <span className="site-logo font-mono font-bold text-lg tracking-tight" role="img" aria-label="kCn">
+      <span className="site-logo__bracket" aria-hidden="true">[</span>
+      <span className="site-logo__content" aria-hidden="true">
+        <span className="site-logo__dots">...</span>
+        <span className="site-logo__name">
+          <span>k</span><span>C</span><span>n</span>
+        </span>
       </span>
-      <span className="text-terminal-dim transition-colors group-hover:text-white">]</span>
-    </Link>
+      <span className="site-logo__bracket" aria-hidden="true">]</span>
+    </span>
   );
 };
 

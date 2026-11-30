@@ -7,3 +7,105 @@
 .glass {
   @apply bg-[#0c0c0c]/60 backdrop-blur-md border border-white/5;
 }
+
+/* Navbar wordmark: reserve the same space in both states. */
+.site-logo {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  cursor: default;
+  user-select: none;
+  isolation: isolate;
+}
+
+.site-logo::before {
+  content: '';
+  position: absolute;
+  inset: -0.6rem -0.8rem;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgb(76 175 80 / 14%), transparent 72%);
+  opacity: 0;
+  transition: opacity 350ms ease;
+}
+
+.site-logo__bracket {
+  color: #888;
+  transition: color 300ms ease, text-shadow 300ms ease;
+}
+
+.site-logo__content {
+  display: inline-grid;
+  width: 3ch;
+  margin-inline: 0.5rem;
+  text-align: center;
+}
+
+.site-logo__dots,
+.site-logo__name {
+  grid-area: 1 / 1;
+}
+
+.site-logo__dots {
+  color: #888;
+  transition: opacity 180ms ease, transform 250ms ease;
+}
+
+.site-logo__name {
+  display: flex;
+  color: #e5e5e5;
+  transition: text-shadow 350ms ease;
+}
+
+.site-logo__name > span {
+  display: inline-block;
+  flex: 1;
+  opacity: 0;
+  transform: translateY(0.3em);
+  transition: opacity 220ms ease, transform 300ms ease;
+}
+
+@media (hover: hover) {
+  .site-logo:hover::before {
+    opacity: 1;
+  }
+
+  .site-logo:hover .site-logo__bracket {
+    color: #4caf50;
+    text-shadow: 0 0 10px rgb(76 175 80 / 35%);
+  }
+
+  .site-logo:hover .site-logo__dots {
+    opacity: 0;
+    transform: translateY(-0.2em);
+  }
+
+  .site-logo:hover .site-logo__name {
+    text-shadow: 0 0 12px rgb(76 175 80 / 30%);
+  }
+
+  .site-logo:hover .site-logo__name > span {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 60ms;
+  }
+
+  .site-logo:hover .site-logo__name > span:nth-child(2) {
+    transition-delay: 110ms;
+  }
+
+  .site-logo:hover .site-logo__name > span:nth-child(3) {
+    transition-delay: 160ms;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-logo::before,
+  .site-logo .site-logo__bracket,
+  .site-logo .site-logo__dots,
+  .site-logo .site-logo__name,
+  .site-logo .site-logo__name > span {
+    transition: none;
+    transform: none;
+  }
+}
