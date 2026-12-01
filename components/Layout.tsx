@@ -284,24 +284,8 @@ const Footer: React.FC = () => {
       <div className="max-w-6xl mx-auto px-6 border-t border-white/5 pt-8">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
           
-          {/* Left: Social Links */}
-          <div className="flex items-center justify-center md:justify-start gap-6 text-xl">
-             <a href="mailto:kcn@kcn333.com" className="text-terminal-dim hover:text-terminal-green transition-colors" title="Email">
-               <i className="fas fa-envelope"></i>
-             </a>
-             <a href="https://github.com/kCn3333" target="_blank" rel="noopener noreferrer" className="text-terminal-dim hover:text-terminal-green transition-colors" title="GitHub">
-               <i className="fab fa-github"></i>
-             </a>
-          </div>
-
-          {/* Center: Copyright & Slogan */}
-          <div className="text-center font-mono text-xs flex flex-col items-center">
-            <div className="text-[10px] text-terminal-dim opacity-70 italic mb-1">built with coffee, passion and curiosity...</div>
-            <span className="text-white/40 font-medium tracking-wide">kCn &copy; {new Date().getFullYear()}</span>
-          </div>
-          
-          {/* Right: Status & IP */}
-          <div className={`flex flex-col items-center md:items-end font-mono text-xs transition-opacity duration-1000 space-y-1 ${isTerminalComplete ? 'opacity-60' : 'opacity-0'}`}>
+          {/* Left: Status & IP */}
+          <div className={`flex flex-col items-center md:items-start font-mono text-xs transition-opacity duration-1000 space-y-1 ${isTerminalComplete ? 'opacity-60' : 'opacity-0'}`}>
              <div className="flex items-center gap-4">
                  <div className="flex items-center gap-2">
                    <div className="w-1.5 h-1.5 rounded-full bg-terminal-green animate-pulse"></div>
@@ -309,6 +293,22 @@ const Footer: React.FC = () => {
                  </div>
                  <div>Client IP: {ip}</div>
              </div>
+          </div>
+
+          {/* Center: Copyright & Slogan */}
+          <div className="text-center font-mono text-xs flex flex-col items-center">
+            <div className="text-[10px] text-terminal-dim opacity-70 italic mb-1">built with coffee, passion and curiosity...</div>
+            <span className="text-white/40 font-medium tracking-wide">kCn &copy; {new Date().getFullYear()}</span>
+          </div>
+
+          {/* Right: Social Links */}
+          <div className="flex items-center justify-center md:justify-end gap-6 text-xl">
+             <a href="mailto:kcn@kcn333.com" className="text-terminal-dim hover:text-terminal-green transition-colors" title="Email">
+               <i className="fas fa-envelope"></i>
+             </a>
+             <a href="https://github.com/kCn3333" target="_blank" rel="noopener noreferrer" className="text-terminal-dim hover:text-terminal-green transition-colors" title="GitHub">
+               <i className="fab fa-github"></i>
+             </a>
           </div>
 
         </div>
