@@ -13,7 +13,7 @@
   position: relative;
   display: inline-grid;
   align-items: center;
-  width: 23ch;
+  width: 24ch;
   flex-shrink: 0;
   font-size: clamp(0.75rem, 1.5vw, 1rem);
   min-height: 2rem;
@@ -45,6 +45,7 @@
 }
 
 .site-logo__wordmark {
+  width: 23ch;
   font-size: inherit;
   white-space: pre;
   line-height: 1.6;
@@ -58,6 +59,29 @@
   background-position: 100% 50%;
   -webkit-background-clip: text;
   background-clip: text;
+}
+
+.site-logo::after {
+  content: '_';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  line-height: 1.6;
+  letter-spacing: normal;
+  color: #d1d5db;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@keyframes logo-typing-cursor {
+  from { left: 0; }
+  to { left: 23ch; }
+}
+
+@keyframes logo-typing-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
 }
 
 @keyframes logo-cursor-blink {
@@ -77,6 +101,11 @@
 }
 
 @media (hover: hover) {
+  .site-logo:hover::after {
+    animation: logo-typing-cursor 1.5s steps(23, end) 120ms both,
+      logo-typing-blink 0.8s step-end infinite;
+  }
+
   .site-logo:hover .site-logo__prompt {
     opacity: 0;
   }
@@ -94,6 +123,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .site-logo::after {
+    display: none;
+  }
+
   .site-logo .site-logo__prompt,
   .site-logo .site-logo__cursor,
   .site-logo .site-logo__wordmark,
