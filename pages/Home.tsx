@@ -1,6 +1,23 @@
 
-import React, { useState, useEffect, useContext, useRef } from 'react';
+import React, { useState, useEffect, useContext } from 'react';
 import { TerminalContext } from '../components/Layout';
+
+const createTerminalScript = (ip: string) => {
+  const userAgent = navigator.userAgent;
+  const resolution = `${window.screen.width}x${window.screen.height}`;
+  const language = navigator.language;
+
+  return [
+    { text: "user@kCn-homepage:~$ ./visitor_info.sh", type: 'command' },
+    { text: "Initializing scan...", type: 'output', delay: 300 },
+    { text: `User Agent: ${userAgent}`, type: 'output', delay: 100 },
+    { text: `Display: ${resolution}`, type: 'output', delay: 100 },
+    { text: `Language: ${language}`, type: 'output', delay: 100 },
+    { text: `IP Address: ${ip}`, type: 'output', delay: 200 },
+    { text: "Scan complete. Welcome.", type: 'output', delay: 100 },
+    { text: "user@kCn-homepage:~$", type: 'prompt', delay: 200 }
+  ];
+};
 
 const TypewriterTerminal: React.FC = () => {
   const { setTerminalComplete } = useContext(TerminalContext);
@@ -10,12 +27,10 @@ const TypewriterTerminal: React.FC = () => {
   const [showCursor, setShowCursor] = useState(true);
   const [script, setScript] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
-  const terminalBodyRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const body = terminalBodyRef.current;
-    if (body) body.scrollTop = body.scrollHeight;
-  }, [lines]);
+  // Reserve the complete output before fetching or typing, including a full IPv6 address.
+  const [reservedScript] = useState(() =>
+    createTerminalScript('ffff:ffff:ffff:ffff:ffff:ffff:255.255.255.255')
+  );
 
   // Fetch Data and Prepare Script
   useEffect(() => {
@@ -36,22 +51,7 @@ const TypewriterTerminal: React.FC = () => {
         }
       }
 
-      const userAgent = navigator.userAgent;
-      const resolution = `${window.screen.width}x${window.screen.height}`;
-      const language = navigator.language;
-
-      const newScript = [
-        { text: "user@kCn-homepage:~$ ./visitor_info.sh", type: 'command' },
-        { text: "Initializing scan...", type: 'output', delay: 300 },
-        { text: `User Agent: ${userAgent}`, type: 'output', delay: 100 },
-        { text: `Display: ${resolution}`, type: 'output', delay: 100 },
-        { text: `Language: ${language}`, type: 'output', delay: 100 },
-        { text: `IP Address: ${ip}`, type: 'output', delay: 200 },
-        { text: "Scan complete. Welcome.", type: 'output', delay: 100 },
-        { text: "user@kCn-homepage:~$", type: 'prompt', delay: 200 }
-      ];
-
-      setScript(newScript);
+      setScript(createTerminalScript(ip));
       setLoading(false);
     };
 
@@ -128,14 +128,22 @@ const TypewriterTerminal: React.FC = () => {
     <div className={`glass w-full rounded-xl overflow-hidden font-mono text-xs md:text-sm border border-terminal-border bg-[#0a0a0a]/90 shadow-2xl ${loading ? 'invisible' : ''}`}>
       {/* Terminal Title Bar */}
       <div className="bg-white/5 px-4 py-2 flex items-center justify-between border-b border-white/5 h-8">
-        <div className="text-terminal-dim opacity-50">sh - 80x24</div>
-        <div className="text-terminal-dim font-semibold">user@web:~</div>
+        <div className="text-terminal-dim opacity-50">visitor_info.sh</div>
+        <div className="text-terminal-dim font-semibold">user@kCn-homepage:~</div>
         <div className="w-4"></div> {/* Spacer for balance */}
       </div>
       
       {/* Terminal Body */}
-      <div ref={terminalBodyRef} className="p-6 h-[250px] overflow-y-auto">
-        <div className="min-h-full flex flex-col justify-end">
+      <div className="p-6 min-h-[300px] grid">
+        <div className="invisible col-start-1 row-start-1 min-w-0" aria-hidden="true">
+          {reservedScript.map((item, i) => (
+            <div key={i} className="mb-1 break-all leading-relaxed">
+              {item.text}
+              <span className="inline-block w-2 h-4 ml-1 align-middle"></span>
+            </div>
+          ))}
+        </div>
+        <div className="col-start-1 row-start-1 min-w-0 flex flex-col justify-end">
         {lines.map((line, i) => {
            // Determine color based on content content
            let className = "text-terminal-dim";
@@ -166,7 +174,7 @@ const Home: React.FC = () => {
   }, []);
 
   return (
-    <div className="flex flex-col gap-20 relative">
+    <div className="flex flex-col gap-12 relative">
         
       {/* Open Hero Section */}
       <section className="flex flex-col justify-center min-h-[35vh]">
