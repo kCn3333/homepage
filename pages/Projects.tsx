@@ -81,7 +81,7 @@ const Projects: React.FC = () => {
       <div className="mb-12">
         <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">Projects</h2>
         <p className="text-terminal-dim max-w-2xl text-base">
-          A collection of my work in self-hosting, hardware, and software development.
+          Some of my projects in self-hosting, hardware, and software development.
         </p>
       </div>
 
