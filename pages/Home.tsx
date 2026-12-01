@@ -1,5 +1,5 @@
 
-import React, { useState, useEffect, useContext, useRef } from 'react';
+import React, { useState, useEffect, useContext } from 'react';
 import { TerminalContext } from '../components/Layout';
 
 const createTerminalScript = (ip: string) => {
@@ -27,38 +27,10 @@ const TypewriterTerminal: React.FC = () => {
   const [showCursor, setShowCursor] = useState(true);
   const [script, setScript] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
-  const [dimensions, setDimensions] = useState<{ columns: number; rows: number } | null>(null);
-  const terminalBodyRef = useRef<HTMLDivElement>(null);
-  const terminalCellRef = useRef<HTMLSpanElement>(null);
   // Reserve the complete output before fetching or typing, including a full IPv6 address.
   const [reservedScript] = useState(() =>
     createTerminalScript('ffff:ffff:ffff:ffff:ffff:ffff:255.255.255.255')
   );
-
-  useEffect(() => {
-    const body = terminalBodyRef.current;
-    const cell = terminalCellRef.current;
-    if (!body || !cell) return;
-
-    const measure = () => {
-      const style = getComputedStyle(body);
-      const cellRect = cell.getBoundingClientRect();
-      const width = body.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
-      const height = body.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
-      const columns = Math.max(1, Math.floor(width / cellRect.width));
-      const rows = Math.max(1, Math.floor(height / cellRect.height));
-
-      setDimensions(previous =>
-        previous?.columns === columns && previous.rows === rows ? previous : { columns, rows }
-      );
-    };
-
-    const observer = new ResizeObserver(measure);
-    observer.observe(body);
-    observer.observe(cell);
-    measure();
-    return () => observer.disconnect();
-  }, []);
 
   // Fetch Data and Prepare Script
   useEffect(() => {
@@ -157,15 +129,14 @@ const TypewriterTerminal: React.FC = () => {
       {/* Terminal Title Bar */}
       <div className="bg-white/5 px-4 py-2 flex items-center justify-between border-b border-white/5 h-8">
         <div className="text-terminal-dim opacity-50 whitespace-nowrap">
-          sh{dimensions && ` — ${dimensions.columns}×${dimensions.rows}`}
+          sh — 100×10
         </div>
         <div className="text-terminal-dim font-semibold">user@kCn-homepage:~</div>
         <div className="w-4"></div> {/* Spacer for balance */}
       </div>
       
       {/* Terminal Body */}
-      <div ref={terminalBodyRef} className="relative p-6 min-h-[280px] grid">
-        <span ref={terminalCellRef} aria-hidden="true" className="absolute invisible pointer-events-none leading-relaxed">0</span>
+      <div className="p-6 min-h-[280px] grid">
         <div className="invisible col-start-1 row-start-1 min-w-0" aria-hidden="true">
           {reservedScript.map((item, i) => (
             <div key={i} className="mb-1 break-all leading-relaxed">
