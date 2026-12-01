@@ -242,15 +242,9 @@ const Navbar: React.FC = () => {
 // --- Footer Component ---
 const Footer: React.FC = () => {
   const [ip, setIp] = useState<string>('fetching...');
-  const [isOnline, setIsOnline] = useState(navigator.onLine);
   const { isTerminalComplete } = useContext(TerminalContext);
 
   useEffect(() => {
-    // Better handle online/offline status using native browser events
-    const handleStatusChange = () => setIsOnline(navigator.onLine);
-    window.addEventListener('online', handleStatusChange);
-    window.addEventListener('offline', handleStatusChange);
-
     // Multi-stage IP fetch to bypass potential browser blocks
     const fetchIp = async () => {
       try {
@@ -272,11 +266,6 @@ const Footer: React.FC = () => {
     };
 
     fetchIp();
-
-    return () => {
-        window.removeEventListener('online', handleStatusChange);
-        window.removeEventListener('offline', handleStatusChange);
-    };
   }, []);
 
   return (
