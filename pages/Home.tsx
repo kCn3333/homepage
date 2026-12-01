@@ -42,12 +42,11 @@ const TypewriterTerminal: React.FC = () => {
 
     const measure = () => {
       const style = getComputedStyle(body);
-      const cellStyle = getComputedStyle(cell);
       const cellRect = cell.getBoundingClientRect();
       const width = body.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
       const height = body.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
       const columns = Math.max(1, Math.floor(width / cellRect.width));
-      const rows = Math.max(1, Math.floor(height / (cellRect.height + parseFloat(cellStyle.marginBottom))));
+      const rows = Math.max(1, Math.floor(height / cellRect.height));
 
       setDimensions(previous =>
         previous?.columns === columns && previous.rows === rows ? previous : { columns, rows }
@@ -166,7 +165,7 @@ const TypewriterTerminal: React.FC = () => {
       
       {/* Terminal Body */}
       <div ref={terminalBodyRef} className="relative p-6 min-h-[280px] grid">
-        <span ref={terminalCellRef} aria-hidden="true" className="absolute invisible pointer-events-none leading-relaxed mb-1">0</span>
+        <span ref={terminalCellRef} aria-hidden="true" className="absolute invisible pointer-events-none leading-relaxed">0</span>
         <div className="invisible col-start-1 row-start-1 min-w-0" aria-hidden="true">
           {reservedScript.map((item, i) => (
             <div key={i} className="mb-1 break-all leading-relaxed">
