@@ -13,12 +13,12 @@
   position: relative;
   display: inline-grid;
   align-items: center;
-  width: 5ch;
-  font-size: 1.25rem;
+  width: 23ch;
+  flex-shrink: 0;
+  font-size: clamp(0.75rem, 1.5vw, 1rem);
   min-height: 2rem;
   cursor: default;
   user-select: none;
-  isolation: isolate;
 }
 
 .site-logo__prompt,
@@ -45,29 +45,19 @@
 }
 
 .site-logo__wordmark {
-  font-size: 1.25rem;
+  font-size: inherit;
+  white-space: pre;
   line-height: 1.6;
   opacity: 0;
   letter-spacing: normal;
   clip-path: inset(0 100% 0 0);
   color: transparent;
-  background-image: radial-gradient(ellipse at center,
-    #a5e8a6 0%, #4caf50 18%, #8dbb90 33%, #d1d5db 52%);
+  background-image: linear-gradient(90deg,
+    #d1d5db 40%, #4caf50 47%, #a5e8a6 50%, #4caf50 53%, #d1d5db 60%);
   background-size: 300% 100%;
   background-position: 100% 50%;
   -webkit-background-clip: text;
   background-clip: text;
-}
-
-.site-logo::before {
-  content: '';
-  position: absolute;
-  inset: -0.5rem -0.75rem;
-  z-index: -1;
-  border-radius: 50%;
-  background: radial-gradient(ellipse, rgb(76 175 80 / 13%), transparent 70%);
-  opacity: 0;
-  transition: opacity 450ms ease;
 }
 
 @keyframes logo-cursor-blink {
@@ -80,15 +70,10 @@
   to { clip-path: inset(0); }
 }
 
-/* Like the background light, the highlight drifts slowly back and forth. */
+/* Sweep the highlight across the letters from left to right. */
 @keyframes logo-letter-light {
   from { background-position: 100% 50%; }
   to { background-position: 0% 50%; }
-}
-
-@keyframes logo-halo-drift {
-  from { transform: translateX(-25%); }
-  to { transform: translateX(25%); }
 }
 
 @media (hover: hover) {
@@ -102,20 +87,13 @@
 
   .site-logo:hover .site-logo__wordmark {
     opacity: 1;
-    animation: logo-type 1.5s steps(5, end) 120ms both,
-      logo-letter-light 5.7s ease-in-out 1720ms infinite alternate;
+    animation: logo-type 1.5s steps(23, end) 120ms both,
+      logo-letter-light 5.7s linear 1720ms infinite;
   }
 
-  .site-logo:hover::before {
-    opacity: 1;
-    transition-delay: 1720ms;
-    animation: logo-halo-drift 5.7s ease-in-out 1720ms infinite alternate;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .site-logo::before,
-  .site-logo:hover::before,
   .site-logo .site-logo__prompt,
   .site-logo .site-logo__cursor,
   .site-logo .site-logo__wordmark,

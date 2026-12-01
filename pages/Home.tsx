@@ -1,5 +1,5 @@
 
-import React, { useState, useEffect, useContext } from 'react';
+import React, { useState, useEffect, useContext, useRef } from 'react';
 import { TerminalContext } from '../components/Layout';
 
 const TypewriterTerminal: React.FC = () => {
@@ -10,6 +10,12 @@ const TypewriterTerminal: React.FC = () => {
   const [showCursor, setShowCursor] = useState(true);
   const [script, setScript] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
+  const terminalBodyRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const body = terminalBodyRef.current;
+    if (body) body.scrollTop = body.scrollHeight;
+  }, [lines]);
 
   // Fetch Data and Prepare Script
   useEffect(() => {
@@ -118,10 +124,8 @@ const TypewriterTerminal: React.FC = () => {
       }
   }, [loading]);
 
-  if (loading) return null;
-
   return (
-    <div className="glass w-full rounded-xl overflow-hidden font-mono text-xs md:text-sm border border-terminal-border bg-[#0a0a0a]/90 shadow-2xl">
+    <div className={`glass w-full rounded-xl overflow-hidden font-mono text-xs md:text-sm border border-terminal-border bg-[#0a0a0a]/90 shadow-2xl ${loading ? 'invisible' : ''}`}>
       {/* Terminal Title Bar */}
       <div className="bg-white/5 px-4 py-2 flex items-center justify-between border-b border-white/5 h-8">
         <div className="text-terminal-dim opacity-50">sh - 80x24</div>
@@ -130,7 +134,8 @@ const TypewriterTerminal: React.FC = () => {
       </div>
       
       {/* Terminal Body */}
-      <div className="p-6 min-h-[250px] flex flex-col justify-end">
+      <div ref={terminalBodyRef} className="p-6 h-[250px] overflow-y-auto">
+        <div className="min-h-full flex flex-col justify-end">
         {lines.map((line, i) => {
            // Determine color based on content content
            let className = "text-terminal-dim";
@@ -149,6 +154,7 @@ const TypewriterTerminal: React.FC = () => {
              </div>
            );
         })}
+        </div>
       </div>
     </div>
   );
