@@ -171,18 +171,18 @@ const Home: React.FC = () => {
             </div>
             
             <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight text-white leading-tight">
-                Hello and welcome, I'm <br />
+                Hello and welcome! I'm <br />
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-terminal-green to-emerald-300">
-                    kCn
+                    kCn.
                 </span>
             </h2>
             
             <p className="text-lg md:text-xl text-terminal-dim max-w-2xl font-light leading-relaxed">
-                A computer enthusiast & hardware tinkerer exploring the boundaries of 
+                A computer enthusiast & hardware tinkerer exploring the boundaries of
                 <br />
-                <span className="text-white font-normal mx-1">self-hosting</span> 
-                <span className="text-white font-normal mx-1">development</span> and 
-                <span className="text-white font-normal mx-1">infrastructure</span>
+                <span className="text-white font-normal">self-hosting</span>{', '}
+                <span className="text-white font-normal">development</span>{', and '}
+                <span className="text-white font-normal">infrastructure</span>.
             </p>
         </div>
       </section>
